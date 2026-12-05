@@ -203,16 +203,127 @@ table{font-size:14px}th,td{padding:8px 6px}
 .panel{padding:16px;border-radius:16px}
 }
 @media(prefers-reduced-motion:reduce){.split div,.toast{transition:none}}
+/* ---------- welcome + login ---------- */
+body.locked{overflow:hidden}
+.wl{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);background:#fff;transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .7s}
+.wl.out{transform:translateY(-100%);opacity:.6;pointer-events:none}
+.wl-l{position:relative;overflow:hidden;background:#FAFBFD;border-right:1px solid var(--line);
+ background-image:repeating-linear-gradient(to bottom,transparent 0 35px,#EDF0F5 35px 36px);padding:44px clamp(24px,4vw,64px);display:flex;flex-direction:column}
+.wl-l::before{content:"";position:absolute;top:0;bottom:0;left:clamp(14px,2.4vw,40px);width:2px;background:#F6C9CB}
+.wl-brand{display:flex;flex-direction:column;gap:2px;position:relative}
+.wl-brand b{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.wl-brand span{font-size:13px;color:var(--soft)}
+.wl-h{position:relative;margin:clamp(22px,4vh,44px) 0 6px;font-size:clamp(30px,3.4vw,48px);line-height:1.05;letter-spacing:-.035em;font-weight:800;max-width:15ch}
+.wl-h em{font-style:normal;color:var(--blue)}
+.wl-p{position:relative;color:var(--soft);font-size:16.5px;max-width:40ch;margin:0}
+.wl-books{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.wl-books span{font-size:13px;font-weight:700;padding:5px 11px;border-radius:8px;opacity:0;transform:translateY(8px);animation:wlIn .5s cubic-bezier(.2,.8,.2,1) forwards}
+.wl-books span:nth-child(1){background:var(--blue-s);color:var(--blue);animation-delay:.2s}
+.wl-books span:nth-child(2){background:var(--amber-s);color:#9A5B00;animation-delay:.32s}
+.wl-books span:nth-child(3){background:var(--green-s);color:#0B7A3B;animation-delay:.44s}
+.wl-books span:nth-child(4){background:var(--red-s);color:#C2272D;animation-delay:.56s}
+.wl-books span:nth-child(5){background:var(--sky-s);color:#1D6FB8;animation-delay:.68s}
+.stage{position:relative;flex:1;min-height:330px;margin-top:22px}
+.ledger{position:absolute;left:0;top:10px;width:min(420px,78%);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -18px rgba(16,24,40,.22);padding:18px 18px 14px}
+.lg-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--soft);font-weight:600}
+.lg-tot{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--ink);margin:2px 0 10px;font-variant-numeric:tabular-nums}
+.lg-row{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-top:1px solid var(--rule);opacity:0}
+.lg-row b{font-variant-numeric:tabular-nums}
+.lg-bars{display:flex;gap:7px;align-items:flex-end;height:64px;margin-top:12px;padding-top:8px;border-top:1px solid var(--rule)}
+.lg-bars i{flex:1;background:#C9D3F5;border-radius:5px 5px 2px 2px;height:var(--h);transform:scaleY(0);transform-origin:bottom}
+.lg-bars i.hi{background:var(--blue)}
+.lg-days{display:flex;gap:7px;font-size:10.5px;color:var(--soft);margin-top:4px}.lg-days span{flex:1;text-align:center}
+.slip{position:absolute;left:-150px;width:150px;background:#fff;border:1px dashed #CBD2DE;border-radius:8px;padding:7px 10px;font-size:12px;box-shadow:0 6px 14px -8px rgba(16,24,40,.3);opacity:0}
+.slip b{display:block;font-size:14px}
+.fcard{position:absolute;right:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;box-shadow:0 14px 30px -16px rgba(16,24,40,.28);font-size:13px;color:var(--soft);opacity:0;transform:translateY(14px) scale(.96);width:min(230px,44%)}
+.fcard b{display:block;font-size:17px;color:var(--ink);letter-spacing:-.01em}
+.fcard i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.fc1{top:0}.fc2{top:96px;right:4%}.fc3{top:196px}
+.play .slip{animation:slipIn 1s cubic-bezier(.2,.8,.2,1) forwards}
+.play .s1{top:96px;animation-delay:.6s}.play .s2{top:126px;animation-delay:1.2s}.play .s3{top:156px;animation-delay:1.8s}.play .s4{top:186px;animation-delay:2.4s}
+.play .lg-row{animation:rowIn .4s ease-out forwards}
+.play .r1{animation-delay:1.3s}.play .r2{animation-delay:1.9s}.play .r3{animation-delay:2.5s}.play .r4{animation-delay:3.1s}
+.play .lg-bars i{animation:barUp .6s cubic-bezier(.2,.8,.2,1) forwards}
+.play .lg-bars i:nth-child(1){animation-delay:3.6s}.play .lg-bars i:nth-child(2){animation-delay:3.68s}.play .lg-bars i:nth-child(3){animation-delay:3.76s}.play .lg-bars i:nth-child(4){animation-delay:3.84s}.play .lg-bars i:nth-child(5){animation-delay:3.92s}.play .lg-bars i:nth-child(6){animation-delay:4s}.play .lg-bars i:nth-child(7){animation-delay:4.08s}
+.play .fcard{animation:cardIn .55s cubic-bezier(.2,.9,.25,1.25) forwards,bob 4s ease-in-out infinite}
+.play .fc1{animation-delay:4.6s,5.2s}.play .fc2{animation-delay:5.3s,5.9s}.play .fc3{animation-delay:6s,6.6s}
+@keyframes wlIn{to{opacity:1;transform:none}}
+@keyframes slipIn{0%{opacity:0;transform:translate(0,0) rotate(-6deg)}45%{opacity:1;transform:translate(170px,0) rotate(2deg)}75%{opacity:1;transform:translate(190px,0) rotate(0)}100%{opacity:0;transform:translate(230px,6px) scale(.9)}}
+@keyframes rowIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+@keyframes barUp{to{transform:scaleY(1)}}
+@keyframes cardIn{to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.wl-r{display:flex;align-items:center;justify-content:center;padding:32px clamp(20px,4vw,56px)}
+.lc{width:100%;max-width:380px;opacity:0;transform:translateY(12px);animation:wlIn .6s .15s cubic-bezier(.2,.8,.2,1) forwards}
+.lc h2{font-size:28px;font-weight:800;letter-spacing:-.025em;margin:0}
+.lc .sub{margin:4px 0 22px}
+.lc form{display:flex;flex-direction:column;gap:14px}
+.lc label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.lc input{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px;font-size:16px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.lc input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-s)}
+.pw{position:relative;display:flex}.pw input{flex:1;padding-right:64px}
+.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--blue);font-weight:700;font-size:13px;cursor:pointer;padding:8px}
+.lbtn{position:relative;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;min-height:52px;cursor:pointer;margin-top:4px;transition:background .2s,transform .1s}
+.lbtn:hover{background:#2445D6}.lbtn:active{transform:scale(.98)}
+.lbtn.ok{background:var(--green)}
+.lerr{color:#C2272D;font-size:14px;min-height:20px;margin:0}
+.lc.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.demo{margin-top:22px;padding:12px 14px;border-radius:12px;background:var(--amber-s);font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.demo button{border:1.5px solid #E9C77A;background:#fff;border-radius:9px;padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer}
+.lfoot{margin-top:18px;font-size:12.5px;color:var(--soft)}
+.logout{background:none;border:0;color:var(--blue);font-weight:600;font-size:13px;padding:0 10px;cursor:pointer;text-align:left}
+@media(max-width:900px){.wl{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow-y:auto}.wl-l{padding:24px 22px 18px;border-right:0;border-bottom:1px solid var(--line)}.stage{display:none}.wl-h{font-size:30px;margin-top:14px}.wl-r{align-items:flex-start;padding-top:26px}}
+@media(prefers-reduced-motion:reduce){.wl,.wl *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="wl" id="wl" hidden>
+ <section class="wl-l" aria-hidden="true">
+  <div class="wl-brand"><b>Shopnomics</b><span>by asli founder</span></div>
+  <h1 class="wl-h">Know your shop's <em>real</em> numbers.</h1>
+  <p class="wl-p">Profit on every article, what to buy and by when, and who owes you money.</p>
+  <div class="wl-books"><span>Sales</span><span>Stock</span><span>Profit</span><span>Credit</span><span>Forecast</span></div>
+  <div class="stage" id="stage">
+   <div class="slip s1">Bill #214<b>₹1,098</b></div><div class="slip s2">Bill #215<b>₹1,299</b></div><div class="slip s3">Bill #216<b>₹447</b></div><div class="slip s4">Bill #217<b>₹999</b></div>
+   <div class="ledger">
+    <div class="lg-top"><span>Today's sales</span><span>Balaji Footwear</span></div>
+    <div class="lg-tot" id="lgtot">₹0</div>
+    <div class="lg-row r1"><span>Ladies sandal × 2</span><b>₹1,098</b></div>
+    <div class="lg-row r2"><span>Sports shoe</span><b>₹1,299</b></div>
+    <div class="lg-row r3"><span>Rubber flip-flop × 3</span><b>₹447</b></div>
+    <div class="lg-row r4"><span>Men formal shoe</span><b>₹999</b></div>
+    <div class="lg-bars"><i style="--h:46%"></i><i style="--h:40%"></i><i style="--h:52%"></i><i style="--h:56%"></i><i style="--h:66%"></i><i style="--h:84%"></i><i class="hi" style="--h:100%"></i></div>
+    <div class="lg-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+   </div>
+   <div class="fcard fc1"><i style="background:var(--green)"></i>Profit per pair<b>₹212 on sandals</b></div>
+   <div class="fcard fc2"><i style="background:var(--amber)"></i>Stock planner<b>Order 46 by 12 Dec</b></div>
+   <div class="fcard fc3"><i style="background:var(--sky)"></i>Sankranti, Karnataka<b>Sales up about 35%</b></div>
+  </div>
+ </section>
+ <section class="wl-r">
+  <div class="lc" id="lc">
+   <h2>Welcome back</h2>
+   <p class="sub">Log in to see your shop.</p>
+   <form id="lf" novalidate autocomplete="off">
+    <label>User ID<input id="lid" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Your user ID"></label>
+    <label>Password<span class="pw"><input id="lpw" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" id="lshow">Show</button></span></label>
+    <p class="lerr" id="lerr" role="alert"></p>
+    <button class="lbtn" id="lbtn" type="submit">Log in</button>
+   </form>
+   <div class="demo"><span>Trying it out? Demo login: <b>test</b> / <b>test</b></span><button type="button" id="ldemo">Fill it in</button></div>
+   <p class="lfoot">Login with your mobile number and OTP is coming soon.</p>
+  </div>
+ </section>
+</div>
+
 <div class="mtop"><a class="brand" href="#overview"><b>Shopnomics</b></a><div class="sync" id="sync2">Saved on this device</div></div>
 <div class="app">
 <aside class="side">
  <a class="brand" href="#overview"><b>Shopnomics</b><span>by asli<svg viewBox="0 0 40 40"><path d="M5 21 l10 11 l20 -26" fill="none" stroke="#E8B800" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>founder</span></a>
  <button class="addbtn" data-act="add" data-t="sale">+ New entry</button>
  <nav class="nav" id="nav"></nav>
- <div class="sync" id="sync"><b>Saved on this device</b>Connecting to your account…</div>
+ <div class="sync" id="sync"><b>Saved on this device</b>Connecting to your account…</div><button class="logout" id="logout" type="button">Log out</button>
 </aside>
 <main>
  <header class="top"><div><p class="shop" id="shop"></p><h1 id="title">Loading your shop…</h1></div><div class="ctl" id="mctl"><label class="note" for="month">Month</label><select id="month"></select></div></header>
@@ -824,7 +935,7 @@ function vSetup(){
  '<section class="panel soft"><h2>Your running cost</h2><div id="setlive"></div></section></div>'+
  '<div class="grid2 eq" style="margin-top:20px"><section class="panel"><h2>Backup and import</h2><div class="ctl" style="margin-bottom:14px"><button class="btn pri" data-act="backup">Download backup</button><button class="btn" data-act="csv">Download sales (CSV)</button><button class="btn" data-act="copyjson">Copy backup</button></div>'+
  '<label class="note" for="imp">Import a backup (.json) or a sales sheet (.csv with columns: date, article, qty, price, payment, customer)</label><input id="imp" type="file" accept=".json,.csv,text/csv,application/json" style="width:100%;margin-top:6px"><p class="err" id="imperr"></p></section>'+
- '<section class="panel"><h2>Where your data is kept</h2><p class="sub">'+esc($('#sync2').textContent)+'</p><p class="note">Only you can see your shop\'s numbers. Nobody else who opens this page sees them, not even the person who shared it.</p><h2 style="margin-top:18px">Start over</h2><div class="ctl"><button class="btn" data-act="sample">Load sample shop</button><button class="btn dan" data-act="fresh">Start my own shop (clear all)</button></div></section></div>';
+ '<section class="panel"><h2>Where your data is kept</h2><p class="sub">'+esc($('#sync2').textContent)+'</p><p class="note">Only you can see your shop\'s numbers. Nobody else who opens this page sees them, not even the person who shared it.</p><h2 style="margin-top:18px">Start over</h2><div class="ctl"><button class="btn" data-act="sample">Load sample shop</button><button class="btn" data-act="logout">Log out</button><button class="btn dan" data-act="fresh">Start my own shop (clear all)</button></div></section></div>';
 }
 function setLive(){
  const el=$('#setlive');if(!el)return;const g=k=>num($('#s-'+k).value);const tot=g('rent')+g('elec')+g('sal')+g('misc'),sales=g('sales');const p=sales?tot/sales:0;
@@ -982,6 +1093,7 @@ document.addEventListener('click',ev=>{
  else if(a==='del'){const k=b.dataset.k;change(()=>{if(k==='sale')S.sales=S.sales.filter(x=>x.id!==id);else if(k==='buy')S.purchases=S.purchases.filter(x=>x.id!==id);else S.payments=S.payments.filter(x=>x.id!==id)},'Entry deleted')}
  else if(a==='ask'){ask(b.dataset.q)}
  else if(a==='expreset'){change(()=>{delete S.exp[MONTH]},'Using setup figures for '+ml(MONTH))}
+ else if(a==='logout'){try{localStorage.removeItem(AUTH)}catch(e){}showLogin()}
  else if(a==='useavg'){$('#s-sales').value=b.dataset.v;setLive()}
  else if(a==='backup'){saveFile('shopnomics-backup-'+T+'.json',JSON.stringify(S),'application/json')}
  else if(a==='csv'){saveFile('sales-'+T+'.csv',toCSV(),'text/csv')}
@@ -994,6 +1106,34 @@ $('#ov').addEventListener('click',ev=>{if(ev.target.id==='ov')closeForm()});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#ov').classList.contains('show'))closeForm()});
 $('#month').addEventListener('change',ev=>{MONTH=ev.target.value;render()});
 document.addEventListener('click',ev=>{const l=ev.target.closest('a[href^="#"]');if(!l)return;ev.preventDefault();go(l.getAttribute('href').slice(1))},true);
+/* ---------- welcome + login (demo: test / test, real OTP login comes with Supabase) ---------- */
+const AUTH='shopnomics-auth';let stageT=[];
+function authed(){try{return localStorage.getItem(AUTH)==='1'}catch(e){return false}}
+function playStage(){
+ stageT.forEach(clearTimeout);stageT=[];const st=$('#stage'),tot=$('#lgtot');if(!st||$('#wl').hidden)return;
+ st.classList.remove('play');void st.offsetWidth;st.classList.add('play');tot.textContent='₹0';
+ const steps=[[1300,1098],[1900,2397],[2500,2844],[3100,3843]];let shown=0;
+ steps.forEach(([t,v])=>stageT.push(setTimeout(()=>{const from=shown;let t0=null;shown=v;const tick=n=>{if(t0===null)t0=n;const k=Math.max(0,Math.min(1,(n-t0)/420));tot.textContent=R(from+(v-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)},t)));
+ stageT.push(setTimeout(playStage,10500));
+}
+function showLogin(){
+ const w=$('#wl');w.hidden=false;w.classList.remove('out');document.body.classList.add('locked');
+ $('#lid').value='';$('#lpw').value='';$('#lerr').textContent='';const b=$('#lbtn');b.classList.remove('ok');b.textContent='Log in';
+ playStage();setTimeout(()=>{if(window.innerWidth>900)$('#lid').focus()},450);
+}
+$('#lf').addEventListener('submit',ev=>{
+ ev.preventDefault();const id=$('#lid').value.trim().toLowerCase(),pw=$('#lpw').value,lc=$('#lc');
+ if(!id||!pw){$('#lerr').textContent='Enter your user ID and password.';return}
+ if(id==='test'&&pw==='test'){
+  const b=$('#lbtn');b.classList.add('ok');b.textContent='✓ Welcome';$('#lerr').textContent='';
+  try{localStorage.setItem(AUTH,'1')}catch(e){}
+  setTimeout(()=>{const w=$('#wl');w.classList.add('out');document.body.classList.remove('locked');go('overview');setTimeout(()=>{w.hidden=true;stageT.forEach(clearTimeout)},750)},450);
+ }else{$('#lerr').textContent='User ID or password is wrong.';lc.classList.remove('shake');void lc.offsetWidth;lc.classList.add('shake')}
+});
+$('#lshow').addEventListener('click',()=>{const p=$('#lpw'),s=p.type==='password';p.type=s?'text':'password';$('#lshow').textContent=s?'Hide':'Show'});
+$('#ldemo').addEventListener('click',()=>{$('#lid').value='test';$('#lpw').value='test';$('#lbtn').focus()});
+$('#logout').addEventListener('click',()=>{try{localStorage.removeItem(AUTH)}catch(e){}showLogin()});
+if(!authed())showLogin();
 render();
 connect();
 (async()=>{try{SAMPLE=window.claude&&window.claude.use?await window.claude.use('sample'):null}catch(e){SAMPLE=null}if(!SAMPLE)SAMPLE=false;if(curView()==='ask')render()})();
