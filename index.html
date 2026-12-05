@@ -223,7 +223,7 @@ body.locked{overflow:hidden}
 .wl-books span:nth-child(3){background:var(--green-s);color:#0B7A3B;animation-delay:.44s}
 .wl-books span:nth-child(4){background:var(--red-s);color:#C2272D;animation-delay:.56s}
 .wl-books span:nth-child(5){background:var(--sky-s);color:#1D6FB8;animation-delay:.68s}
-.stage{position:relative;flex:1;min-height:330px;margin-top:22px}
+.stage{position:relative;flex:1;min-height:330px;margin-top:22px;transition:opacity .45s}.stage.fade{opacity:0}
 .ledger{position:absolute;left:0;top:10px;width:min(420px,78%);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -18px rgba(16,24,40,.22);padding:18px 18px 14px}
 .lg-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--soft);font-weight:600}
 .lg-tot{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--ink);margin:2px 0 10px;font-variant-numeric:tabular-nums}
@@ -267,7 +267,7 @@ body.locked{overflow:hidden}
 .lbtn:hover{background:#2445D6}.lbtn:active{transform:scale(.98)}
 .lbtn.ok{background:var(--green)}
 .lerr{color:#C2272D;font-size:14px;min-height:20px;margin:0}
-.lc.shake{animation:shake .4s}
+.lc.shake{opacity:1;transform:none;animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .demo{margin-top:22px;padding:12px 14px;border-radius:12px;background:var(--amber-s);font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .demo button{border:1.5px solid #E9C77A;background:#fff;border-radius:9px;padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer}
@@ -1111,10 +1111,10 @@ const AUTH='shopnomics-auth';let stageT=[];
 function authed(){try{return localStorage.getItem(AUTH)==='1'}catch(e){return false}}
 function playStage(){
  stageT.forEach(clearTimeout);stageT=[];const st=$('#stage'),tot=$('#lgtot');if(!st||$('#wl').hidden)return;
- st.classList.remove('play');void st.offsetWidth;st.classList.add('play');tot.textContent='₹0';
+ st.classList.remove('play','fade');void st.offsetWidth;st.classList.add('play');tot.textContent='₹0';
  const steps=[[1300,1098],[1900,2397],[2500,2844],[3100,3843]];let shown=0;
  steps.forEach(([t,v])=>stageT.push(setTimeout(()=>{const from=shown;let t0=null;shown=v;const tick=n=>{if(t0===null)t0=n;const k=Math.max(0,Math.min(1,(n-t0)/420));tot.textContent=R(from+(v-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)},t)));
- stageT.push(setTimeout(playStage,10500));
+ stageT.push(setTimeout(()=>st.classList.add('fade'),10000));stageT.push(setTimeout(playStage,10500));
 }
 function showLogin(){
  const w=$('#wl');w.hidden=false;w.classList.remove('out');document.body.classList.add('locked');
